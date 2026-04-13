@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1A1225">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>PP Coach</title>
+<link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiUFAgQ29hY2giLCJzaG9ydF9uYW1lIjoiUFBDb2FjaCIsInN0YXJ0X3VybCI6Ii4iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImJhY2tncm91bmRfY29sb3IiOiIjMUExMjI1IiwidGhlbWVfY29sb3IiOiIjMUExMjI1IiwiaWNvbnMiOlt7InNyYyI6ImRhdGE6aW1hZ2Uvc3ZnK3htbCw8c3ZnIHhtbG5zPSdodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2Zycgdmlld0JveD0nMCAwIDEwMCAxMDAnPjxyZWN0IHdpZHRoPScxMDAnIGhlaWdodD0nMTAwJyByeD0nMjAnIGZpbGw9JyM3QjVFQTcnLz48dGV4dCB4PSc1MCcgeT0nNjInIGZvbnQtc2l6ZT0nNTAnIHRleHQtYW5jaG9yPSdtaWRkbGUnPuKaoTwvdGV4dD48L3N2Zz4iLCJzaXplcyI6IjUxMng1MTIiLCJ0eXBlIjoiaW1hZ2Uvc3ZnK3htbCJ9XX0=">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-deep: #1A1225;
+  --bg-card: rgba(255,255,255,0.06);
+  --bg-card-hover: rgba(255,255,255,0.1);
+  --bg-glass: rgba(255,255,255,0.04);
+  --text-primary: #F0ECF5;
+  --text-secondary: #8B7FA0;
+  --text-muted: #5C5170;
+  --accent-linkedin: #4A9EFF;
+  --accent-linkedin-bg: rgba(74,158,255,0.12);
+  --accent-site: #34D399;
+  --accent-site-bg: rgba(52,211,153,0.12);
+  --accent-react: #C084FC;
+  --accent-react-bg: rgba(192,132,252,0.12);
+  --accent-urgent: #F87171;
+  --accent-urgent-bg: rgba(248,113,113,0.12);
+  --accent-carried: #FBBF24;
+  --accent-carried-bg: rgba(251,191,36,0.12);
+  --accent-done: #34D399;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --font: 'Outfit', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { 
+  height: 100%; 
+  font-family: var(--font); 
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+#app {
+  max-width: 430px;
+  margin: 0 auto;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: var(--bg-deep);
+}
+
+.scroll-area {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 80px;
+  scrollbar-width: none;
+}
+.scroll-area::-webkit-scrollbar { display: none; }
+
+/* ── HEADER ── */
+.header {
+  padding: 52px 24px 20px;
+  text-align: center;
+}
+.header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, var(--accent-react), #7C3AED);
+  color: white;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.header h1 {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+.header .date {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+/* ── CONTENT ── */
+.content { padding: 0 20px; }
+
+/* ── STATS ── */
+.stats-row {
+  display: flex;
+  gap: 10px;
+  margin: 16px 0 24px;
+}
+.stat-card {
+  flex: 1;
+  background: var(--bg-card);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: var(--radius);
+  padding: 14px 8px;
+  text-align: center;
+}
+.stat-num {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+  font-family: var(--font-mono);
+}
+.stat-label {
+  font-size: 9px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+/* ── SECTION ── */
+.section-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin: 24px 0 12px;
+}
+
+/* ── TASK CARDS ── */
+.task-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  transition: all 0.2s ease;
+  animation: slideUp 0.3s ease backwards;
+}
+.task-card.done {
+  opacity: 0.5;
+  background: transparent;
+  border-color: transparent;
+}
+.task-card.urgent { border-color: rgba(248,113,113,0.25); }
+.task-card.critical { border-color: rgba(248,113,113,0.4); background: var(--accent-urgent-bg); }
+.task-card.carried { border-color: rgba(251,191,36,0.2); }
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.check-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--text-muted);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.check-circle:active { transform: scale(0.85); }
+.check-circle.done {
+  border-color: var(--accent-done);
+  background: var(--accent-done);
+  cursor: default;
+}
+.check-circle svg { display: none; }
+.check-circle.done svg { display: block; }
+
+.task-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+.tag {
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.tag-linkedin { color: var(--accent-linkedin); background: var(--accent-linkedin-bg); }
+.tag-siteweb { color: var(--accent-site); background: var(--accent-site-bg); }
+.tag-react { color: var(--accent-react); background: var(--accent-react-bg); }
+.tag-urgent { color: var(--accent-urgent); background: var(--accent-urgent-bg); }
+.tag-carried { color: var(--accent-carried); background: var(--accent-carried-bg); }
+
+.task-text {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-primary);
+}
+.task-card.done .task-text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+/* ── PROGRESS ── */
+.progress-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: var(--radius);
+  padding: 16px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.progress-card:active { background: var(--bg-card-hover); }
+.progress-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255,255,255,0.08);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--accent-react), #7C3AED);
+  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── COMPLETED BANNER ── */
+.all-done-banner {
+  text-align: center;
+  padding: 28px 20px;
+  margin: 8px 0;
+  background: linear-gradient(135deg, rgba(192,132,252,0.1), rgba(52,211,153,0.1));
+  border-radius: var(--radius);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.all-done-banner .emoji { font-size: 36px; margin-bottom: 10px; }
+.all-done-banner h3 { font-size: 16px; font-weight: 700; }
+.all-done-banner p { font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
+
+/* ── NOTIF BANNER ── */
+.notif-banner {
+  background: var(--accent-react-bg);
+  border: 1px solid rgba(192,132,252,0.2);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.notif-banner:active { background: rgba(192,132,252,0.18); }
+.notif-banner .icon { font-size: 22px; }
+.notif-banner h4 { font-size: 13px; font-weight: 700; }
+.notif-banner p { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+
+/* ── EVENING REMINDER ── */
+.evening-reminder {
+  background: var(--accent-urgent-bg);
+  border: 1px solid rgba(248,113,113,0.2);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.evening-reminder .icon { font-size: 22px; }
+.evening-reminder h4 { font-size: 13px; font-weight: 700; color: var(--accent-urgent); }
+.evening-reminder p { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+
+/* ── REACT DETAIL ── */
+.week-group { margin-bottom: 18px; }
+.week-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  padding-left: 2px;
+}
+.week-label.current { color: var(--accent-react); }
+.week-label.done-week { color: var(--accent-done); }
+
+.lesson-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--bg-card);
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 10px;
+  margin-bottom: 4px;
+}
+.lesson-item.done { background: transparent; border-color: transparent; opacity: 0.5; }
+.lesson-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--text-muted);
+  flex-shrink: 0;
+  margin-top: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lesson-dot.done {
+  border-color: var(--accent-react);
+  background: var(--accent-react);
+}
+.lesson-text {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+.lesson-item.done .lesson-text { text-decoration: line-through; color: var(--text-muted); }
+
+/* ── JOURNAL ── */
+.journal-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  border: 1.5px solid rgba(255,255,255,0.1);
+  background: var(--bg-card);
+  font-size: 13px;
+  font-family: var(--font);
+  color: var(--text-primary);
+  outline: none;
+  resize: vertical;
+  min-height: 56px;
+}
+.journal-input:focus { border-color: var(--accent-react); }
+.journal-input::placeholder { color: var(--text-muted); }
+
+.journal-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: var(--radius);
+  border: none;
+  background: linear-gradient(135deg, var(--accent-react), #7C3AED);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: var(--font);
+  cursor: pointer;
+  margin-top: 8px;
+  margin-bottom: 20px;
+}
+
+.journal-entry {
+  padding: 12px 14px;
+  background: var(--bg-card);
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: var(--radius-sm);
+  margin-bottom: 6px;
+}
+.journal-date { font-size: 10px; color: var(--text-muted); font-weight: 600; }
+.journal-text { font-size: 12px; color: var(--text-secondary); margin-top: 4px; line-height: 1.5; }
+
+/* ── BACK BTN ── */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  color: var(--accent-react);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--font);
+  cursor: pointer;
+  padding: 8px 0;
+}
+
+/* ── NAV BAR ── */
+.nav-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(26,18,37,0.95);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 0 28px;
+  z-index: 100;
+}
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  padding: 4px 18px;
+  border-radius: 12px;
+  transition: background 0.2s;
+}
+.nav-item.active { background: rgba(192,132,252,0.1); }
+.nav-icon { font-size: 20px; opacity: 0.4; }
+.nav-item.active .nav-icon { opacity: 1; }
+.nav-label { font-size: 10px; font-weight: 500; color: var(--text-muted); letter-spacing: 0.3px; }
+.nav-item.active .nav-label { font-weight: 700; color: var(--accent-react); }
+
+/* ── CELEBRATION ── */
+.celebration {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  pointer-events: none;
+}
+.celeb-emoji {
+  font-size: 64px;
+  animation: celebPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes celebPop {
+  0% { transform: scale(0) rotate(-10deg); opacity: 0; }
+  50% { transform: scale(1.3) rotate(5deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 0; }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+</style>
+</head>
+<body>
+
+<div id="app">
+  <div class="scroll-area" id="scrollArea">
+    <div id="viewContainer"></div>
+  </div>
+  <div class="nav-bar" id="navBar"></div>
+</div>
+<div class="celebration" id="celebration" style="display:none">
+  <div class="celeb-emoji">🎯</div>
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────────
+const REACT_PARCOURS = [
+  {id:"r-s1j1",label:"Variables, types primitifs, console.log",week:1,day:1},
+  {id:"r-s1j2",label:"Conditions (if/else, ternaire), opérateurs",week:1,day:2},
+  {id:"r-s1j3",label:"Boucles (for, for...of), tableaux",week:1,day:3},
+  {id:"r-s1j4",label:"Fonctions (déclaration, arrow functions)",week:1,day:4},
+  {id:"r-s1j5",label:"Objets, propriétés, destructuring",week:1,day:5},
+  {id:"r-s1j67",label:"Mini-projet : gestionnaire de tâches console",week:1,day:6},
+  {id:"r-s2j1",label:"Template literals, spread, rest params",week:2,day:1},
+  {id:"r-s2j2",label:"map, filter, reduce sur les tableaux",week:2,day:2},
+  {id:"r-s2j3",label:"Promises et async/await",week:2,day:3},
+  {id:"r-s2j4",label:"Modules (import/export)",week:2,day:4},
+  {id:"r-s2j5",label:"Gestion d'erreurs (try/catch)",week:2,day:5},
+  {id:"r-s2j67",label:"Mini-projet : CRUD contacts en JS pur",week:2,day:6},
+  {id:"r-s3j1",label:"Types de base TS (string, number, boolean)",week:3,day:1},
+  {id:"r-s3j2",label:"Interfaces et types custom (Contact, Account)",week:3,day:2},
+  {id:"r-s3j3",label:"Types union, optionnels, enum",week:3,day:3},
+  {id:"r-s3j4",label:"Generics et types utilitaires (Partial, Pick)",week:3,day:4},
+  {id:"r-s3j5",label:"Configuration tsconfig.json, compilation",week:3,day:5},
+  {id:"r-s3j67",label:"Convertir le projet contacts JS → TypeScript",week:3,day:6},
+  {id:"r-s4j1",label:"Setup Vite + React + TS, premier composant",week:4,day:1},
+  {id:"r-s4j2",label:"Props : ContactCard avec nom, email, tel",week:4,day:2},
+  {id:"r-s4j3",label:"Listes et key : afficher des collections avec map()",week:4,day:3},
+  {id:"r-s4j4",label:"Événements (onClick, onChange)",week:4,day:4},
+  {id:"r-s4j5",label:"useState : état local, compteur, toggle",week:4,day:5},
+  {id:"r-s4j67",label:"Mini-projet : page Annuaire avec recherche/filtre",week:4,day:6},
+  {id:"r-s5j1",label:"useEffect : effets de bord, cycle de vie",week:5,day:1},
+  {id:"r-s5j2",label:"Formulaires contrôlés (value + onChange)",week:5,day:2},
+  {id:"r-s5j3",label:"State lifting : partager l'état entre composants",week:5,day:3},
+  {id:"r-s5j4",label:"Composition de composants, children",week:5,day:4},
+  {id:"r-s5j5",label:"Appels API avec fetch + useEffect",week:5,day:5},
+  {id:"r-s5j67",label:"Mini-projet : App CRUD contacts complète",week:5,day:6},
+  {id:"r-s6j1",label:"Tailwind CSS : restyler l'app contacts",week:6,day:1},
+  {id:"r-s6j2",label:"React Router : /contacts, /contacts/:id, /settings",week:6,day:2},
+  {id:"r-s6j3",label:"Zustand : state management global",week:6,day:3},
+  {id:"r-s6j4",label:"TanStack Query : remplacer useEffect+fetch",week:6,day:4},
+  {id:"r-s6j5",label:"Radix UI : modales, dropdowns, toasts",week:6,day:5},
+  {id:"r-s6j67",label:"Intégration : assembler dans une app cohérente",week:6,day:6},
+  {id:"r-s7j1",label:"pac code init : premier Code App",week:7,day:1},
+  {id:"r-s7j2",label:"SDK @microsoft/power-apps : getContext(), auth",week:7,day:2},
+  {id:"r-s7j3",label:"Connecteur Dataverse : lister les comptes",week:7,day:3},
+  {id:"r-s7j4",label:"CRUD Dataverse via services générés",week:7,day:4},
+  {id:"r-s7j5",label:"Plugin Vite Power Apps, build et dev local",week:7,day:5},
+  {id:"r-s7j67",label:"Mini-projet : gestion contacts connectée Dataverse",week:7,day:6},
+  {id:"r-s8j1",label:"Déployer avec pac code push",week:8,day:1},
+  {id:"r-s8j2",label:"Connecteurs additionnels (SharePoint, Outlook)",week:8,day:2},
+  {id:"r-s8j3",label:"Gestion d'erreurs et loading states",week:8,day:3},
+  {id:"r-s8j4",label:"Tests unitaires avec vitest",week:8,day:4},
+  {id:"r-s8j5",label:"CI/CD basique avec Git",week:8,day:5},
+  {id:"r-s8j67",label:"Projet final : reproduire une canvas app en Code App",week:8,day:6},
+];
+
+const WEEK_LABELS = {1:"Bases JS",2:"JS moderne (ES6+)",3:"TypeScript",4:"React bases",5:"React intermédiaire",6:"Écosystème moderne",7:"Premier Code App",8:"Déploiement & avancé"};
+
+const AXES = {
+  linkedin: {label:"LinkedIn",icon:"💬",color:"var(--accent-linkedin)",tagClass:"tag-linkedin"},
+  siteweb: {label:"Site web",icon:"🌐",color:"var(--accent-site)",tagClass:"tag-siteweb"},
+  react: {label:"React",icon:"⚛️",color:"var(--accent-react)",tagClass:"tag-react"},
+};
+
+// ── STATE ─────────────────────────────────────────────────────────────────────
+const DEFAULT_STATE = {
+  reactCompleted: ["r-s1j1"],
+  linkedinLastPostDate: "2026-04-14",
+  linkedinPostsDone: ["post-ppfs-semaine1"],
+  linkedinCalendar: [
+    {id:"post-ppfs-semaine1",week:"S1 (14 avr)",title:"Post PPFS — Retour d'expérience speaker",done:true,date:"2026-04-14"},
+    {id:"post-semaine2",week:"S2 (21 avr)",title:"Démystifier les idées reçues sur Power Apps",done:false,date:"2026-04-21"},
+    {id:"post-semaine3",week:"S3 (28 avr)",title:"Choisir entre Excel, SharePoint et Dataverse",done:false,date:"2026-04-28"},
+    {id:"post-semaine4",week:"S4 (5 mai)",title:"IA et Low Code, opportunité ou menace ?",done:false,date:"2026-05-05"},
+  ],
+  sitewebTasks: [
+    {id:"sw-hero",label:"Hero + sections créées",done:true},
+    {id:"sw-photo",label:"Ajouter ta vraie photo de profil",done:false},
+    {id:"sw-parcours",label:"Rédiger la section parcours avec contenu réel",done:false},
+    {id:"sw-realisations",label:"Ajouter 3 réalisations / cas clients",done:false},
+    {id:"sw-contact",label:"Formulaire de contact fonctionnel",done:false},
+    {id:"sw-deploy",label:"Déployer le site en ligne",done:false},
+  ],
+  sitewebLastActivity: "2026-04-01",
+  lastDate: null,
+  streakCount: 0,
+  carriedTasks: [],
+  completedToday: [],
+  journal: [],
+  notifEnabled: false,
+};
+
+let state = { ...DEFAULT_STATE };
+let currentView = "home";
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem("pp-coach-v4");
+    if (raw) state = { ...DEFAULT_STATE, ...JSON.parse(raw) };
+  } catch(e) {}
+}
+
+function saveState() {
+  try { localStorage.setItem("pp-coach-v4", JSON.stringify(state)); } catch(e) {}
+}
+
+function getToday() { return new Date().toISOString().split("T")[0]; }
+
+// ── DAY ROLLOVER ──────────────────────────────────────────────────────────────
+function handleDayRollover() {
+  const today = getToday();
+  if (state.lastDate && state.lastDate !== today) {
+    const yesterdayTasks = generateTasks(state.lastDate);
+    const notDone = yesterdayTasks.filter(t => !state.completedToday.includes(t.key));
+    state.carriedTasks = notDone.map(t => ({key:t.key, axisId:t.axisId, text:t.text}));
+    const hadActivity = state.completedToday.length > 0;
+    const diff = (new Date(today) - new Date(state.lastDate)) / 86400000;
+    state.streakCount = (diff <= 1 && hadActivity) ? state.streakCount + 1 : (diff > 2 ? 0 : state.streakCount);
+    state.completedToday = [];
+    state.lastDate = today;
+    saveState();
+  } else if (!state.lastDate) {
+    state.lastDate = today;
+    saveState();
+  }
+}
+
+// ── TASK ENGINE ───────────────────────────────────────────────────────────────
+function generateTasks(date) {
+  const tasks = [];
+
+  // LinkedIn
+  const nextPost = (state.linkedinCalendar||[]).find(p => !p.done);
+  if (nextPost) {
+    const daysUntil = Math.ceil((new Date(nextPost.date) - new Date(date)) / 86400000);
+    const postDateStr = new Date(nextPost.date).toLocaleDateString("fr-FR",{day:"numeric",month:"long"});
+    if (daysUntil <= 0) {
+      tasks.push({key:`li-overdue-${nextPost.id}`,axisId:"linkedin",text:`⚠️ Post en retard : "${nextPost.title}" — à publier d'urgence`,urgency:"critical"});
+    } else if (daysUntil <= 1) {
+      tasks.push({key:`li-publish-${nextPost.id}`,axisId:"linkedin",text:`🔴 Publier "${nextPost.title}" — c'est aujourd'hui !`,urgency:"critical"});
+    } else if (daysUntil <= 7) {
+      tasks.push({key:`li-prep-${nextPost.id}`,axisId:"linkedin",text:`Préparer le post "${nextPost.title}" (publication le ${postDateStr})`,urgency:daysUntil<=3?"high":"normal"});
+    }
+  }
+  const daysSincePost = state.linkedinLastPostDate ? Math.ceil((new Date(date)-new Date(state.linkedinLastPostDate))/86400000) : 999;
+  if (daysSincePost > 10 && !tasks.some(t=>t.axisId==="linkedin")) {
+    tasks.push({key:`li-inactive-${date}`,axisId:"linkedin",text:`Ça fait ${daysSincePost} jours sans post LinkedIn. Reprends le calendrier !`,urgency:"high"});
+  }
+
+  // Site web
+  const swRemaining = (state.sitewebTasks||[]).filter(t=>!t.done);
+  const daysSinceSite = state.sitewebLastActivity ? Math.ceil((new Date(date)-new Date(state.sitewebLastActivity))/86400000) : 999;
+  if (swRemaining.length > 0 && daysSinceSite > 7) {
+    tasks.push({key:`sw-${swRemaining[0].id}`,axisId:"siteweb",text:`Site web : ${swRemaining[0].label} (inactif depuis ${daysSinceSite}j)`,urgency:daysSinceSite>14?"high":"normal"});
+  }
+
+  // React
+  const completedSet = new Set(state.reactCompleted||[]);
+  const nextLesson = REACT_PARCOURS.find(l=>!completedSet.has(l.id));
+  if (nextLesson) {
+    tasks.push({key:`react-${nextLesson.id}`,axisId:"react",text:`S${nextLesson.week}J${nextLesson.day} — ${nextLesson.label}`,urgency:"normal"});
+  }
+
+  return tasks;
+}
+
+function getTodayTasks() {
+  const today = getToday();
+  const fresh = generateTasks(today);
+  const carried = (state.carriedTasks||[]).filter(ct=>!state.completedToday.includes(ct.key)).map(ct=>({...ct,carried:true,urgency:"high"}));
+  const carriedKeys = new Set(carried.map(t=>t.key));
+  const active = [...carried, ...fresh.filter(t=>!carriedKeys.has(t.key)&&!state.completedToday.includes(t.key))];
+  const completedFresh = fresh.filter(t=>state.completedToday.includes(t.key));
+  const completedCarried = (state.carriedTasks||[]).filter(ct=>state.completedToday.includes(ct.key));
+  const done = [...completedCarried,...completedFresh].map(t=>({...t,done:true}));
+  return {active, done, total: active.length + done.length};
+}
+
+function completeTask(task) {
+  if (state.completedToday.includes(task.key)) return;
+  state.completedToday.push(task.key);
+  if (task.axisId === "react") {
+    const lid = task.key.replace("react-","");
+    if (!state.reactCompleted.includes(lid)) state.reactCompleted.push(lid);
+  }
+  if (task.axisId === "linkedin" && task.key.startsWith("li-publish")) {
+    const pid = task.key.replace("li-publish-","");
+    state.linkedinCalendar = state.linkedinCalendar.map(p=>p.id===pid?{...p,done:true}:p);
+    if (!state.linkedinPostsDone.includes(pid)) state.linkedinPostsDone.push(pid);
+    state.linkedinLastPostDate = getToday();
+  }
+  if (task.axisId === "siteweb") {
+    const sid = task.key.replace("sw-","");
+    state.sitewebTasks = state.sitewebTasks.map(t=>t.id===sid?{...t,done:true}:t);
+    state.sitewebLastActivity = getToday();
+  }
+  state.carriedTasks = (state.carriedTasks||[]).filter(ct=>ct.key!==task.key);
+  state.lastDate = getToday();
+  saveState();
+  showCelebration();
+  render();
+}
+
+// ── NOTIFICATIONS ─────────────────────────────────────────────────────────────
+async function requestNotifications() {
+  if (!("Notification" in window)) return;
+  const perm = await Notification.requestPermission();
+  if (perm === "granted") {
+    state.notifEnabled = true;
+    saveState();
+    scheduleNotification();
+    render();
+  }
+}
+
+function scheduleNotification() {
+  if (!state.notifEnabled || !("Notification" in window) || Notification.permission !== "granted") return;
+  
+  const now = new Date();
+  const target = new Date();
+  target.setHours(18, 0, 0, 0);
+  if (now >= target) target.setDate(target.getDate() + 1);
+  
+  const delay = target - now;
+  
+  setTimeout(() => {
+    const {active} = getTodayTasks();
+    if (active.length > 0) {
+      const reg = navigator.serviceWorker?.ready;
+      if (reg) {
+        reg.then(r => {
+          r.showNotification("⚡ PP Coach", {
+            body: `Il te reste ${active.length} tâche${active.length>1?"s":""} aujourd'hui !`,
+            icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%237B5EA7'/><text x='50' y='62' font-size='50' text-anchor='middle'>⚡</text></svg>",
+            tag: "daily-reminder",
+            renotify: true,
+          });
+        });
+      } else {
+        new Notification("⚡ PP Coach", {
+          body: `Il te reste ${active.length} tâche${active.length>1?"s":""} aujourd'hui !`,
+        });
+      }
+    }
+    // Re-schedule for tomorrow
+    scheduleNotification();
+  }, delay);
+}
+
+// ── SERVICE WORKER (inline) ───────────────────────────────────────────────────
+function registerSW() {
+  if (!("serviceWorker" in navigator)) return;
+  const swCode = `
+    self.addEventListener("install", e => self.skipWaiting());
+    self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
+    self.addEventListener("notificationclick", e => {
+      e.notification.close();
+      e.waitUntil(self.clients.matchAll({type:"window"}).then(cs => {
+        if (cs.length > 0) { cs[0].focus(); } else { self.clients.openWindow("/"); }
+      }));
+    });
+  `;
+  const blob = new Blob([swCode], {type: "application/javascript"});
+  const swUrl = URL.createObjectURL(blob);
+  navigator.serviceWorker.register(swUrl).catch(() => {});
+}
+
+// ── CELEBRATION ───────────────────────────────────────────────────────────────
+function showCelebration() {
+  const el = document.getElementById("celebration");
+  el.style.display = "flex";
+  setTimeout(() => el.style.display = "none", 1500);
+}
+
+// ── RENDER ────────────────────────────────────────────────────────────────────
+function render() {
+  const container = document.getElementById("viewContainer");
+  const navBar = document.getElementById("navBar");
+  
+  if (currentView === "home") container.innerHTML = renderHome();
+  else if (currentView === "react") container.innerHTML = renderReactDetail();
+  else if (currentView === "journal") container.innerHTML = renderJournal();
+  
+  navBar.innerHTML = renderNav();
+  attachEvents();
+  document.getElementById("scrollArea").scrollTop = 0;
+}
+
+function renderHome() {
+  const {active, done, total} = getTodayTasks();
+  const today = new Date();
+  const dateStr = today.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+  const reactDone = (state.reactCompleted||[]).length;
+  const reactPct = Math.round((reactDone/REACT_PARCOURS.length)*100);
+  const currentWeek = (()=>{ const n=REACT_PARCOURS.find(l=>!(state.reactCompleted||[]).includes(l.id)); return n?n.week:8; })();
+  const hour = today.getHours();
+  const isEvening = hour >= 18;
+  
+  let html = `<div class="header">
+    <div class="header-badge">⚡ Power Platform Coach</div>
+    <h1>${active.length===0&&done.length>0?"Tout est fait !":active.length===0?"RAS aujourd'hui 👌":"Tes tâches du jour"}</h1>
+    <div class="date">${dateStr}</div>
+  </div>
+  <div class="content">
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-num">${state.streakCount}</div><div class="stat-label">🔥 Série</div></div>
+      <div class="stat-card"><div class="stat-num">${done.length}/${total}</div><div class="stat-label">✅ Aujourd'hui</div></div>
+      <div class="stat-card"><div class="stat-num">${reactPct}%</div><div class="stat-label">⚛️ React</div></div>
+    </div>`;
+
+  // Notification banner
+  if (!state.notifEnabled && "Notification" in window && Notification.permission !== "denied") {
+    html += `<div class="notif-banner" onclick="requestNotifications()">
+      <div class="icon">🔔</div>
+      <div><h4>Active les notifications</h4><p>Rappel à 18h si des tâches sont en attente</p></div>
+    </div>`;
+  }
+
+  // Evening reminder
+  if (isEvening && active.length > 0) {
+    html += `<div class="evening-reminder">
+      <div class="icon">⏰</div>
+      <div><h4>Il te reste ${active.length} tâche${active.length>1?"s":""} !</h4><p>Il est ${hour}h — essaie de boucler avant la fin de journée</p></div>
+    </div>`;
+  }
+
+  // Active tasks
+  if (active.length > 0) {
+    html += `<div class="section-title">${active.length} tâche${active.length>1?"s":""} à faire</div>`;
+    active.forEach((t,i) => {
+      const ax = AXES[t.axisId];
+      const extraClass = t.urgency==="critical"?" critical":t.urgency==="high"?" urgent":t.carried?" carried":"";
+      html += `<div class="task-card${extraClass}" style="animation-delay:${i*60}ms">
+        <div class="check-circle" data-key="${t.key}" data-axis="${t.axisId}" data-text="${encodeURIComponent(t.text)}">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 5" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div style="flex:1;min-width:0">
+          <div class="task-tags">
+            <span class="tag ${ax.tagClass}">${ax.icon} ${ax.label}</span>
+            ${t.carried?'<span class="tag tag-carried">⏎ reportée</span>':""}
+            ${t.urgency&&t.urgency!=="normal"?`<span class="tag tag-urgent">${t.urgency==="critical"?"urgent":"à faire"}</span>`:""}
+          </div>
+          <div class="task-text">${t.text}</div>
+        </div>
+      </div>`;
+    });
+  }
+
+  // Done tasks
+  if (done.length > 0) {
+    html += `<div class="section-title">Terminé aujourd'hui</div>`;
+    done.forEach(t => {
+      const ax = AXES[t.axisId]||AXES.react;
+      html += `<div class="task-card done">
+        <div class="check-circle done"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 5" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div style="flex:1;min-width:0">
+          <span class="tag ${ax.tagClass}">${ax.icon} ${ax.label}</span>
+          <div class="task-text">${t.text}</div>
+        </div>
+      </div>`;
+    });
+  }
+
+  // All done banner
+  if (active.length === 0 && done.length > 0) {
+    html += `<div class="all-done-banner"><div class="emoji">🎉</div><h3>Bravo, tout est fait !</h3><p>Reviens demain pour la suite.</p></div>`;
+  }
+
+  // No tasks
+  if (active.length === 0 && done.length === 0) {
+    html += `<div class="empty-state">Pas de tâche aujourd'hui — tous les voyants sont au vert. Profites-en ! 🎉</div>`;
+  }
+
+  // React progression
+  html += `<div class="section-title">Progression — Apprentissage React</div>
+  <div class="progress-card" onclick="navigateTo('react')">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font-size:13px;font-weight:700">⚛️ Semaine ${currentWeek} — ${WEEK_LABELS[currentWeek]}</span>
+      <span style="font-size:12px;font-weight:800;color:var(--accent-react);font-family:var(--font-mono)">${reactDone}/${REACT_PARCOURS.length}</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" style="width:${reactPct}%"></div></div>
+    <div style="font-size:11px;color:var(--text-muted);margin-top:10px;text-align:center">Voir le parcours complet →</div>
+  </div>`;
+
+  html += `</div>`;
+  return html;
+}
+
+function renderReactDetail() {
+  const completedSet = new Set(state.reactCompleted||[]);
+  const reactDone = completedSet.size;
+  const reactPct = Math.round((reactDone/REACT_PARCOURS.length)*100);
+  const currentWeek = (()=>{ const n=REACT_PARCOURS.find(l=>!completedSet.has(l.id)); return n?n.week:8; })();
+
+  let html = `<div class="content" style="padding-top:50px">
+    <button class="back-btn" onclick="navigateTo('home')">← Retour</button>
+    <h2 style="font-size:22px;font-weight:800;margin-bottom:4px">⚛️ Parcours React</h2>
+    <p style="font-size:12px;color:var(--text-secondary);margin-bottom:16px">
+      Power Apps maker → Code Apps developer — <span style="font-family:var(--font-mono);color:var(--accent-react)">${reactDone}/${REACT_PARCOURS.length}</span> étapes • ${reactPct}%
+    </p>
+    <div class="progress-bar" style="margin-bottom:24px"><div class="progress-fill" style="width:${reactPct}%"></div></div>`;
+
+  for (let w = 1; w <= 8; w++) {
+    const lessons = REACT_PARCOURS.filter(l=>l.week===w);
+    const wDone = lessons.filter(l=>completedSet.has(l.id)).length;
+    const allDone = wDone === lessons.length;
+    const isCurrent = w === currentWeek;
+    html += `<div class="week-group">
+      <div class="week-label${allDone?" done-week":isCurrent?" current":""}">
+        ${allDone?"✅ ":isCurrent?"▶ ":""}Semaine ${w} — ${WEEK_LABELS[w]} <span style="float:right;font-family:var(--font-mono)">${wDone}/${lessons.length}</span>
+      </div>`;
+    lessons.forEach(l => {
+      const d = completedSet.has(l.id);
+      html += `<div class="lesson-item${d?" done":""}">
+        <div class="lesson-dot${d?" done":""}">${d?'<svg width="9" height="9" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 5" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>':""}</div>
+        <span class="lesson-text">J${l.day} — ${l.label}</span>
+      </div>`;
+    });
+    html += `</div>`;
+  }
+  html += `</div>`;
+  return html;
+}
+
+function renderJournal() {
+  const entries = state.journal || [];
+  let html = `<div class="content" style="padding-top:50px">
+    <h2 style="font-size:22px;font-weight:800;margin-bottom:4px">Mon journal</h2>
+    <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px">Notes et réflexions</p>
+    <textarea class="journal-input" id="journalInput" placeholder="Note, blocage, idée…"></textarea>
+    <button class="journal-btn" onclick="addJournal()">Ajouter</button>`;
+
+  if (!entries.length) {
+    html += `<div class="empty-state">Aucune note pour l'instant. ✍️</div>`;
+  }
+  entries.forEach(e => {
+    const ax = AXES[e.axis];
+    const dateStr = new Date(e.date).toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+    html += `<div class="journal-entry">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="journal-date">${dateStr}</span>
+        ${ax?`<span class="tag ${ax.tagClass}">${ax.icon} ${ax.label}</span>`:""}
+      </div>
+      <div class="journal-text">${e.text}</div>
+    </div>`;
+  });
+  html += `</div>`;
+  return html;
+}
+
+function renderNav() {
+  const items = [
+    {id:"home",icon:"🏠",label:"Tâches"},
+    {id:"react",icon:"⚛️",label:"React"},
+    {id:"journal",icon:"📝",label:"Journal"},
+  ];
+  return items.map(it => `
+    <div class="nav-item${currentView===it.id?" active":""}" onclick="navigateTo('${it.id}')">
+      <span class="nav-icon">${it.icon}</span>
+      <span class="nav-label">${it.label}</span>
+    </div>
+  `).join("");
+}
+
+// ── EVENTS ────────────────────────────────────────────────────────────────────
+function attachEvents() {
+  document.querySelectorAll(".check-circle:not(.done)").forEach(el => {
+    el.addEventListener("click", () => {
+      const task = {
+        key: el.dataset.key,
+        axisId: el.dataset.axis,
+        text: decodeURIComponent(el.dataset.text),
+      };
+      completeTask(task);
+    });
+  });
+}
+
+function navigateTo(view) {
+  currentView = view;
+  render();
+}
+
+function addJournal() {
+  const input = document.getElementById("journalInput");
+  if (!input || !input.value.trim()) return;
+  state.journal = [{id:Date.now(), text:input.value.trim(), date:new Date().toISOString(), axis:"general"}, ...(state.journal||[])];
+  saveState();
+  render();
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+loadState();
+handleDayRollover();
+registerSW();
+scheduleNotification();
+render();
+</script>
+</body>
+</html>
